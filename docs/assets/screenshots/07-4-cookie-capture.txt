@@ -1,5 +1,0 @@
-└─$ cat /tmp/web-xss-cookie # 管理员 Cookie
-
-PHPSESSID=463ea2f705a9d598408630571913e8c2
-
-[0]

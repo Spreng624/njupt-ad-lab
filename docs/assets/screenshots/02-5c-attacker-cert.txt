@@ -1,9 +1,0 @@
-└─$ openssl x509 -in /run/lab/phish.crt -noout -subject -issuer -fingerprint -sha256
-
-subject=CN=app.intranet.lab
-
-issuer=CN=app.intranet.lab
-
-sha256 Fingerprint=BC:C4:46:73:3D:39:79:7A:23:7D:5C:3F:FF:12:5F:11:F4:02:77:98:AE:B4:87:A9:7B:85:A3:E1:6D:8A:59:FF
-
-[0]

@@ -1,2 +1,0 @@
-URL: http://app.lab.test/admin/flag.php
-Title: 管理员控制台
