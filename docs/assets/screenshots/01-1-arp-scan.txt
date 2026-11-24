@@ -1,0 +1,11 @@
+└─$ sudo arp-scan --interface=eth1 --localnet # ARP 扫描
+
+Interface: eth1, type: EN10MB, MAC: aa:c1:ab:31:f1:cb, IPv4: 10.30.50.99
+Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
+10.30.50.10	aa:c1:ab:f1:0b:92	(Unknown: locally administered)
+10.30.50.254	aa:c1:ab:47:00:b5	(Unknown: locally administered)
+
+2 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0: 256 hosts scanned in 1.954 seconds (131.01 hosts/sec). 2 responded
+
+[0]

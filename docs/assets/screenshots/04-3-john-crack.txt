@@ -1,0 +1,17 @@
+└─$ rm -f "$HOME/.john/john.pot"
+john --wordlist=/opt/wordlists/weak.txt /tmp/hashes.txt
+
+Warning: detected hash type "md5crypt", but the string is also recognized as "md5crypt-long"
+Use the "--format=md5crypt-long" option to force loading these as that type instead
+Using default input encoding: UTF-8
+Loaded 1 password hash (md5crypt, crypt(3) $1$ (and variants) [MD5 512/512 AVX-512 16x3])
+Will run 32 OpenMP threads
+Note: Passwords longer than 5 [worst case UTF-8] to 15 [ASCII] rejected
+Press Ctrl-C to abort, or send SIGUSR1 to john process for status
+Warning: Only 6 candidates buffered, minimum 1536 needed for performance.
+victim123[0m        (alice[0m)
+1g 0:00:00:00 DONE (2026-11-24 03:14) 7.143g/s 42.86p/s 42.86c/s 42.86C/s password..root
+Use the "--show" option to display all of the cracked passwords reliably
+Session completed
+
+[0]

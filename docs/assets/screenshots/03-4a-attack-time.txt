@@ -1,0 +1,5 @@
+└─$ date "+ARP attack start: %H:%M:%S"
+
+03:56:16
+
+[0]

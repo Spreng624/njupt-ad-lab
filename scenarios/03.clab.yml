@@ -1,0 +1,107 @@
+name: njupt-ad-03
+
+mgmt:
+  network: mgmt-njupt-ad-03
+  ipv4-subnet: 172.40.3.0/24
+
+topology:
+  nodes:
+    server:
+      kind: linux
+      image: njupt-ad-lab/server:v1
+      mgmt-ipv4: 172.40.3.10
+      env:
+        LAB_SCENARIO_ID: "03"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.30.50.10
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_MAC: "02:00:00:00:03:10"
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/server/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/server.sh
+
+    victim:
+      kind: linux
+      image: njupt-ad-lab/victim:v1
+      mgmt-ipv4: 172.40.3.21
+      env:
+        LAB_SCENARIO_ID: "03"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.30.50.21
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_MAC: "02:00:00:00:03:21"
+        LAB_BROWSER: "1"
+        LAB_BROWSER_URL: http://app.intranet.lab
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/victim/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/victim.sh
+
+    dns:
+      kind: linux
+      image: njupt-ad-lab/dns:v1
+      mgmt-ipv4: 172.40.3.53
+      env:
+        LAB_SCENARIO_ID: "03"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.30.50.53
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_MAC: "02:00:00:00:03:53"
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/dns/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/dns.sh
+
+    gateway:
+      kind: linux
+      image: njupt-ad-lab/gateway:v1
+      mgmt-ipv4: 172.40.3.254
+      env:
+        LAB_SCENARIO_ID: "03"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.30.50.254
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_SKIP_IP: "1"
+        LAB_MAC: "02:00:00:00:03:fe"
+        LAB_BRIDGE_MAC: "02:00:00:00:03:fe"
+      cap-add: [NET_ADMIN, NET_RAW]
+      sysctls:
+        net.ipv4.ip_forward: "1"
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/gateway/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/gateway.sh
+
+    attacker:
+      kind: linux
+      image: njupt-ad-lab/attacker:v1
+      mgmt-ipv4: 172.40.3.99
+      env:
+        LAB_SCENARIO_ID: "03"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.30.50.99
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_MAC: "02:00:00:00:03:99"
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/attacker/configs:/configs:ro
+        - ../nodes/attacker/tools:/opt/tools:ro
+        - ../nodes/attacker/wordlists:/opt/wordlists:ro
+      cmd: bash /common/supervise.sh bash /configs/attacker.sh
+
+  links:
+    - endpoints: ["server:eth1", "gateway:eth1"]
+    - endpoints: ["victim:eth1", "gateway:eth2"]
+    - endpoints: ["dns:eth1", "gateway:eth3"]
+    - endpoints: ["attacker:eth1", "gateway:eth4"]
+

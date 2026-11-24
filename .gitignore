@@ -1,0 +1,13 @@
+.runtime/
+captures/
+*.pcap
+*.pcapng
+!docs/assets/pcap/*.pcap
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+scenarios/clab-*/
+

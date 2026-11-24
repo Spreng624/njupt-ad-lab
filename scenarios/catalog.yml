@@ -1,0 +1,79 @@
+version: 2
+scenarios:
+  - id: "01"
+    title: 信息收集
+    topology: 01.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 90
+    nodes: [server, gateway, attacker]
+  - id: "02"
+    title: 网络欺骗与会话劫持
+    topology: 02.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 180
+    nodes: [server, victim, dns, gateway, attacker]
+  - id: "03"
+    title: 攻击检测
+    topology: 03.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 120
+    nodes: [server, victim, dns, gateway, attacker]
+  - id: "04"
+    title: 哈希破解
+    topology: 04.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 90
+    nodes: [server, gateway, attacker]
+  - id: "05"
+    title: SSH 弱口令爆破
+    topology: 05.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 90
+    nodes: [victim, gateway, attacker]
+  - id: "06"
+    title: SQL 注入
+    topology: 06.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 120
+    nodes: [web-sqli, db, victim, attacker]
+  - id: "07"
+    title: XSS
+    topology: 07.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 120
+    nodes: [web-xss, db, bot, victim, attacker]
+  - id: "08"
+    title: CSRF
+    topology: 08.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 90
+    nodes: [web-csrf, db, bot, victim, attacker]
+  - id: "09"
+    title: SSRF
+    topology: 09.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 60
+    nodes: [web-ssrf, victim, attacker]
+  - id: "10"
+    title: 任意文件上传
+    topology: 10.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 60
+    nodes: [web-upload, victim, attacker]
+  - id: "11"
+    title: IDOR
+    topology: 11.clab.yml
+    knowledge: docs/知识文档.md
+    lab: docs/实验指导.md
+    minutes: 60
+    nodes: [web-idor, db, victim, attacker]

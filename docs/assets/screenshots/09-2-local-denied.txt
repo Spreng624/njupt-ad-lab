@@ -1,0 +1,5 @@
+└─$ curl --max-time 3 -sS http://127.0.0.1:8081/metadata
+
+curl: (7) Failed to connect to 127.0.0.1:8081 after 0 ms: Could not connect to server
+
+[0]

@@ -1,0 +1,10 @@
+admin
+login.php
+search.php
+comment.php
+fetch.php
+upload.php
+uploads/
+.git/
+phpinfo.php
+backup.zip

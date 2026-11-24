@@ -1,0 +1,8 @@
+└─$ python3 /opt/tools/collector.py &
+ss -lntp # 回调监听
+
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      5            0.0.0.0:8000       0.0.0.0:*    users:(("python3",pid=50,fd=3))
+LISTEN 0      4096      127.0.0.11:35461      0.0.0.0:*
+
+[0]

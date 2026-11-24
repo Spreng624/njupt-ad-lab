@@ -1,0 +1,96 @@
+name: njupt-ad-06
+
+mgmt:
+  network: mgmt-njupt-ad-06
+  ipv4-subnet: 172.41.6.0/24
+
+topology:
+  nodes:
+    web-sqli:
+      kind: linux
+      image: njupt-ad-lab/web-sqli:v1
+      mgmt-ipv4: 172.41.6.10
+      env:
+        LAB_SCENARIO_ID: "06"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.31.50.10
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_SKIP_IP: "1"
+        DB_HOST: 10.31.50.20
+        DB_NAME: webattack
+        DB_USER: labapp
+        DB_PASS: labapp123
+        LAB_SEED: "${LAB_STUDENT_ID}"
+        LAB_WEB_FEATURE: sqli
+      cap-add: [NET_ADMIN]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/web-sqli/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/app.sh
+
+    victim:
+      kind: linux
+      image: njupt-ad-lab/victim:v1
+      mgmt-ipv4: 172.41.6.30
+      env:
+        LAB_SCENARIO_ID: "06"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.31.50.30
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_BUSINESS_TRAFFIC: "0"
+        LAB_BROWSER: "1"
+        LAB_BROWSER_URL: http://app.lab.test
+        APP_HOST: app.lab.test
+        APP_IP: 10.31.50.10
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/victim/configs:/configs:ro
+      cmd: bash /common/supervise.sh bash /configs/victim.sh
+
+    db:
+      kind: linux
+      image: njupt-ad-lab/db:v1
+      mgmt-ipv4: 172.41.6.20
+      env:
+        LAB_SCENARIO_ID: "06"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.31.50.20
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+        LAB_SEED: "${LAB_STUDENT_ID}"
+        MARIADB_ROOT_PASSWORD: labroot
+        MARIADB_DATABASE: webattack
+        MARIADB_USER: labapp
+        MARIADB_PASSWORD: labapp123
+      cap-add: [NET_ADMIN]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/db/configs:/configs:ro
+        - ../nodes/db/db-init:/docker-entrypoint-initdb.d:ro
+      cmd: bash /common/supervise.sh bash /configs/db.sh
+
+    attacker:
+      kind: linux
+      image: njupt-ad-lab/attacker:v1
+      mgmt-ipv4: 172.41.6.99
+      env:
+        LAB_SCENARIO_ID: "06"
+        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
+        LAB_IP: 10.31.50.99
+        LAB_IF: eth1
+        LAB_PREFIX: "24"
+      cap-add: [NET_ADMIN, NET_RAW]
+      binds:
+        - ../nodes/common/configs:/common:ro
+        - ../nodes/attacker/configs:/configs:ro
+        - ../nodes/attacker/tools:/opt/tools:ro
+        - ../nodes/attacker/wordlists:/opt/wordlists:ro
+      cmd: bash /common/supervise.sh bash /configs/attacker.sh
+
+  links:
+    - endpoints: ["db:eth1", "web-sqli:eth1"]
+    - endpoints: ["attacker:eth1", "web-sqli:eth2"]
+    - endpoints: ["victim:eth1", "web-sqli:eth3"]

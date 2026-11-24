@@ -1,0 +1,8 @@
+└─$ john --show /tmp/hashes.txt
+grep -i "^\$" "$HOME/.john/john.pot"
+
+alice:victim123
+
+1 password hash cracked, 0 left
+
+[1]

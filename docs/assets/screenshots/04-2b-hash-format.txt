@@ -1,0 +1,5 @@
+└─$ cut -d: -f2 /tmp/hashes.txt
+
+$1$labsalt$ps72mlRU5/6MyuCh2GwC/0
+
+[0]

@@ -1,0 +1,10 @@
+└─$ cat /opt/wordlists/weak.txt
+
+password
+123456
+admin123
+victim123
+lab
+root
+
+[0]

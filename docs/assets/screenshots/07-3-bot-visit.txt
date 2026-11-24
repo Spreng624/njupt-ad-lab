@@ -1,0 +1,13 @@
+└─$ curl 'http://bot.lab.test:8080/report?url=http%3A%2F%2Fapp.lab.test%2Fcomment.php'
+sleep 8
+
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     10 100     10   0      0    362      0                              0
+100     10 100     10   0      0    361      0                              0
+100     10 100     10   0      0    360      0                              0
+scheduled
+
+[0]

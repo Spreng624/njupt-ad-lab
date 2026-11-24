@@ -1,0 +1,16 @@
+# tail -n 12 /var/log/victim-traffic.log # victim 访问伪造页面
+
+2026-11-24T03:13:12 cycle=3 dns=app.intranet.lab:10.30.50.10
+2026-11-24T03:13:12 session transfer status=200 body='transfer accepted: acct-1 amount=1'
+2026-11-24T03:13:12 login status=200 body='login ok\nrole=user'
+2026-11-24T03:13:12 transfer status=200 body='transfer accepted: acct-1 amount=1'
+2026-11-24T03:13:13 ping server ok=True failed-target ok=False
+2026-11-24T03:13:13 tls handshake complete
+2026-11-24T03:13:23 cycle=4 dns=app.intranet.lab:10.30.50.99
+2026-11-24T03:13:23 session transfer status=200 body='fake intranet portal\nlogin and transfer requests recorded'
+2026-11-24T03:13:23 login status=200 body='fake intranet portal\nlogin and transfer requests recorded'
+2026-11-24T03:13:23 transfer status=200 body='fake intranet portal\nlogin and transfer requests recorded'
+2026-11-24T03:13:25 ping server ok=False failed-target ok=False
+2026-11-24T03:13:27 tls failure: timed out
+
+[0]

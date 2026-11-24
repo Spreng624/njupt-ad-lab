@@ -1,0 +1,5 @@
+# pgrep -a sniff-detector
+
+50 sniff-detector -i eth1
+
+[0]

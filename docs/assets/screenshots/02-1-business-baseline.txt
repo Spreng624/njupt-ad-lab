@@ -1,0 +1,13 @@
+# tail -n 30 /var/log/victim-traffic.log # victim 业务基线
+
+2026-11-24T03:12:50 cycle=1 dns=app.intranet.lab:10.30.50.10
+2026-11-24T03:12:50 login status=200 body='login ok\nrole=user'
+2026-11-24T03:12:50 transfer status=200 body='transfer accepted: acct-1 amount=1'
+2026-11-24T03:12:51 ping server ok=True failed-target ok=False
+2026-11-24T03:12:51 tls handshake complete
+2026-11-24T03:13:01 cycle=2 dns=app.intranet.lab:10.30.50.10
+2026-11-24T03:13:01 session transfer status=200 body='transfer accepted: acct-1 amount=1'
+2026-11-24T03:13:01 login status=200 body='login ok\nrole=user'
+2026-11-24T03:13:01 transfer status=200 body='transfer accepted: acct-1 amount=1'
+
+[0]
