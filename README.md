@@ -31,14 +31,16 @@ git tag -a v0.1.0 -m "solution=$(git rev-parse solution)"
 | 03 | 攻击检测 | `server`、`victim`、`dns`、`gateway`、`attacker` |
 | 04 | 哈希破解 | `server`、`gateway`、`attacker` |
 | 05 | SSH 弱口令爆破 | `victim`、`gateway`、`attacker` |
-| 06 | SQL 注入 | `web-sqli`、`db`、`victim`、`attacker` |
-| 07 | XSS | `web-xss`、`db`、`bot`、`victim`、`attacker` |
-| 08 | CSRF | `web-csrf`、`db`、`bot`、`victim`、`attacker` |
-| 09 | SSRF | `web-ssrf`、`victim`、`attacker` |
-| 10 | 任意文件上传 | `web-upload`、`victim`、`attacker` |
-| 11 | IDOR | `web-idor`、`db`、`victim`、`attacker` |
+| 06 | SQL 注入 | `web-sqli`、`db`、`attacker` |
+| 07 | XSS | `web-xss`、`db`、`bot`、`attacker` |
+| 08 | CSRF | `web-csrf`、`db`、`bot`、`attacker` |
+| 09 | SSRF | `web-ssrf`、`attacker` |
+| 10 | 任意文件上传 | `web-upload`、`attacker` |
+| 11 | IDOR | `web-idor`、`db`、`attacker` |
 
 场景目录由 [catalog.yml](scenarios/catalog.yml) 维护。每个 Web 镜像只包含对应漏洞页面，不共享其他 Web 攻击入口。
+
+场景 02、03、05 使用 `victim` 节点；场景 06 至 11 不部署 `victim`，Web 靶站统一映射到 WSL 的 `8080` 端口，Windows 宿主机通过 `http://localhost:8080` 访问。
 
 ## 使用流程
 
