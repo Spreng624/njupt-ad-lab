@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $stmt = db()->prepare('SELECT password FROM users WHERE username = ?');
 $stmt->execute([$user['username']]);
-$passwordChanged = $stmt->fetchColumn() === 'csrfpwn';
+$passwordChanged = $stmt->fetchColumn() !== 'admin123';
 $flag = $passwordChanged
     ? db()->query("SELECT flag FROM secrets WHERE name = 'csrf'")->fetchColumn()
     : '尚未完成改密';
