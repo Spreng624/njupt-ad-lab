@@ -1,61 +1,33 @@
 └─$ curl -sS 'http://app.lab.test/search.php?q=1%27'
 
 <!doctype html>
-
 <html lang="zh-CN">
-
 <head>
-
   <meta charset="utf-8">
-
   <title>商品搜索</title>
-
   <style>
-
     body{font-family:system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 20px;background:#f4f6f8;color:#20252a}
-
     nav{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0} a{color:#075ea8}
-
     .card{background:white;border:1px solid #d8dee4;border-radius:10px;padding:20px;margin:16px 0}
-
     input,textarea{width:100%;box-sizing:border-box;padding:9px;margin:6px 0 14px}
-
     button{padding:9px 16px} code{background:#eef2f5;padding:2px 5px}
-
   </style>
-
 </head>
-
 <body>
-
   <h1>商品搜索</h1>
-
   <div>当前用户：guest</div>
-
   <nav>
-
     <a href="/">首页</a><a href="/search.php">搜索</a><a href="/logout.php">退出</a>
-
   </nav>
-
   <div class="card">
-
   <form method="get">
-
     <label>搜索商品 <input name="q" value="1'"></label>
-
     <button type="submit">搜索</button>
-
   </form>
-
   <p>查询错误：SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#039;&#039;&#039; at line 1</p>
-
   <ul></ul>
-
 </div>
-
 </body>
-
 </html>
 
 [0]

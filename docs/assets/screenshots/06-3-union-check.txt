@@ -27,7 +27,7 @@ Parameter: q (GET)
 web server operating system: Linux Debian
 web application technology: PHP, Apache 2.4.69, PHP 8.3.36
 back-end DBMS: MySQL >= 5.0.0 (MariaDB fork)
-[02:36:53] [INFO] fetched data logged to text files under '/home/B24041319/.local/share/sqlmap/output/app.lab.test'
+[02:36:53] [INFO] fetched data logged to text files under '/home/example/.local/share/sqlmap/output/app.lab.test'
 
 [*] ending @ 02:36:53 /2026-11-24/
 

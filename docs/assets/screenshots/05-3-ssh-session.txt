@@ -2,21 +2,15 @@
 
 Warning: Permanently added '10.30.50.21' (ED25519) to the list of known hosts.
 
-
 id
-
 
 printenv FLAG_SSH
 
-
 exit
-
 
 $ uid=1000(alice) gid=1000(alice) groups=1000(alice)
 
-
 $ flag{05-d1f92811ec5ff7b3b9728ca6}
-
 
 $ Connection to 10.30.50.21 closed.
 

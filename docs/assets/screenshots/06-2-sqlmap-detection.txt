@@ -82,7 +82,7 @@ available databases [2]:
 [*] information_schema
 [*] webattack
 
-[02:36:51] [INFO] fetched data logged to text files under '/home/B24041319/.local/share/sqlmap/output/app.lab.test'
+[02:36:51] [INFO] fetched data logged to text files under '/home/example/.local/share/sqlmap/output/app.lab.test'
 
 [*] ending @ 02:36:51 /2026-11-24/
 
