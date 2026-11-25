@@ -41,39 +41,39 @@ scenarios:
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 120
-    nodes: [web-sqli, db, victim, attacker]
+    nodes: [web-sqli, db, attacker]
   - id: "07"
     title: XSS
     topology: 07.clab.yml
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 120
-    nodes: [web-xss, db, bot, victim, attacker]
+    nodes: [web-xss, db, bot, attacker]
   - id: "08"
     title: CSRF
     topology: 08.clab.yml
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 90
-    nodes: [web-csrf, db, bot, victim, attacker]
+    nodes: [web-csrf, db, bot, attacker]
   - id: "09"
     title: SSRF
     topology: 09.clab.yml
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 60
-    nodes: [web-ssrf, victim, attacker]
+    nodes: [web-ssrf, attacker]
   - id: "10"
     title: 任意文件上传
     topology: 10.clab.yml
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 60
-    nodes: [web-upload, victim, attacker]
+    nodes: [web-upload, attacker]
   - id: "11"
     title: IDOR
     topology: 11.clab.yml
     knowledge: docs/知识文档.md
     lab: docs/实验指导.md
     minutes: 60
-    nodes: [web-idor, db, victim, attacker]
+    nodes: [web-idor, db, attacker]

@@ -10,6 +10,8 @@ topology:
       kind: linux
       image: njupt-ad-lab/web-xss:v1
       mgmt-ipv4: 172.41.7.10
+      ports:
+        - 8080:80
       env:
         LAB_SCENARIO_ID: "07"
         LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
@@ -28,27 +30,6 @@ topology:
         - ../nodes/common/configs:/common:ro
         - ../nodes/web-xss/configs:/configs:ro
       cmd: bash /common/supervise.sh bash /configs/app.sh
-
-    victim:
-      kind: linux
-      image: njupt-ad-lab/victim:v1
-      mgmt-ipv4: 172.41.7.30
-      env:
-        LAB_SCENARIO_ID: "07"
-        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
-        LAB_IP: 10.31.50.30
-        LAB_IF: eth1
-        LAB_PREFIX: "24"
-        LAB_BUSINESS_TRAFFIC: "0"
-        LAB_BROWSER: "1"
-        LAB_BROWSER_URL: http://app.lab.test
-        APP_HOST: app.lab.test
-        APP_IP: 10.31.50.10
-      cap-add: [NET_ADMIN, NET_RAW]
-      binds:
-        - ../nodes/common/configs:/common:ro
-        - ../nodes/victim/configs:/configs:ro
-      cmd: bash /common/supervise.sh bash /configs/victim.sh
 
     db:
       kind: linux
@@ -113,4 +94,3 @@ topology:
     - endpoints: ["db:eth1", "web-xss:eth1"]
     - endpoints: ["bot:eth1", "web-xss:eth2"]
     - endpoints: ["attacker:eth1", "web-xss:eth3"]
-    - endpoints: ["victim:eth1", "web-xss:eth4"]

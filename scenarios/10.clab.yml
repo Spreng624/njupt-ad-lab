@@ -10,6 +10,8 @@ topology:
       kind: linux
       image: njupt-ad-lab/web-upload:v1
       mgmt-ipv4: 172.41.10.10
+      ports:
+        - 8080:80
       env:
         LAB_SCENARIO_ID: "10"
         LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
@@ -23,27 +25,6 @@ topology:
         - ../nodes/common/configs:/common:ro
         - ../nodes/web-upload/configs:/configs:ro
       cmd: bash /common/supervise.sh bash /configs/app.sh
-
-    victim:
-      kind: linux
-      image: njupt-ad-lab/victim:v1
-      mgmt-ipv4: 172.41.10.30
-      env:
-        LAB_SCENARIO_ID: "10"
-        LAB_STUDENT_ID: "${LAB_STUDENT_ID}"
-        LAB_IP: 10.31.50.30
-        LAB_IF: eth1
-        LAB_PREFIX: "24"
-        LAB_BUSINESS_TRAFFIC: "0"
-        LAB_BROWSER: "1"
-        LAB_BROWSER_URL: http://app.lab.test
-        APP_HOST: app.lab.test
-        APP_IP: 10.31.50.10
-      cap-add: [NET_ADMIN, NET_RAW]
-      binds:
-        - ../nodes/common/configs:/common:ro
-        - ../nodes/victim/configs:/configs:ro
-      cmd: bash /common/supervise.sh bash /configs/victim.sh
 
     attacker:
       kind: linux
@@ -65,5 +46,4 @@ topology:
 
   links:
     - endpoints: ["attacker:eth1", "web-upload:eth1"]
-    - endpoints: ["victim:eth1", "web-upload:eth2"]
 
